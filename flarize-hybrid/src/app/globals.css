@@ -1,26 +1,275 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   Flarize design tokens (final design, 10 Dec 2026).
+   Every colour, size and breakpoint used by components lives here.
+   Components reference tokens through Tailwind utilities, never raw hex.
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Breakpoints mirror the design's max-width queries:
+     max-xs ≤374 · max-sm ≤600 · max-md ≤767 · max-lg ≤1023 · max-nav ≤1100 · max-xl ≤1279 */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-nav: 1101px;
+  --breakpoint-xl: 1280px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Colour: brand palette only (Tailwind's default palette is removed). */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-yellow: #f7ba41;
+  --color-yellow-hover: #efae2e;
+  --color-on-yellow: #272218;
+  --color-teal: #074a4d;
+  --color-teal-hover: #05393b;
+  --color-teal-light: #add6d8;
+  --color-teal-glow: #1c6164;
+  --color-ink: #123532;
+  --color-cream: #fef3e8;
+  --color-sand: #f7f4e6;
+  --color-orange: #f88a22;
+  --color-glow-cream: #f8f2e1;
+  --color-glow-cream-soft: #fcf9f1;
+  --color-green: #008130;
+  --color-green-deep: #157f3d;
+  --color-red: #dc2626;
+  --color-red-deep: #9b1c1c;
+  --color-red-on-dark: #ffd7d7;
+  --color-red-ring-on-dark: #ff9b9b;
+  --color-n900: #171717;
+  --color-n850: #111827;
+  --color-n800: #444444;
+  --color-n600: #535862;
+  --color-n500: #757575;
+  --color-n400: #b2b2b2;
+  --color-n300: #d1d5db;
+  --color-n250: #d5d7da;
+  --color-n200: #e5e7eb;
+  --color-n100: #f3f4f6;
+  /* DS tints flattened on white */
+  --color-lemon: #fdf6d2;
+  --color-butter: #fbf1bd;
+  --color-mint: #d6ebec;
+  --color-leaf: #e1efde;
+  --color-leaf-strong: #c3dfbd;
+  --color-peach: #fdf4ed;
+  --color-peach-strong: #fbe8da;
+  /* Power-flow illustration */
+  --color-door: #7c4a23;
+  --color-window-day: #fff7db;
+  --color-window-night: #fde68a;
+
+  /* Type */
+  --font-sans: var(--font-switzer), "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-wordmark: var(--font-dm-sans), var(--font-switzer), sans-serif;
+
+  /* Type ladder (homepage alignment). Responsive values are set below. */
+  --text-h1: 60px;
+  --text-h1--line-height: 75px;
+  --text-h2: 48px;
+  --text-h2--line-height: 60px;
+  --text-h3: 24px;
+  --text-h3--line-height: 33px;
+  --text-lead: 20px;
+  --text-lead--line-height: 32.5px;
+  --text-intro: 18px;
+  --text-intro--line-height: 28px;
+  --text-stat: 48px;
+  --text-stat--line-height: 1;
+
+  --tracking-eyebrow: 0.08em;
+  --tracking-wordmark: 0.03em;
+
+  /* Layout rhythm. Responsive values are set below. */
+  --spacing-gutter: 80px;
+  --spacing-section: 80px;
+  --spacing-head-gap: 48px;
+  --spacing-header: 76px;
+  --spacing-btn: 56px;
+  --spacing-control: 44px;
+  --container-page: 1280px;
+
+  /* Elevation */
+  --shadow-input: 0 1px 2px rgba(10, 13, 18, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-raised: 0 4px 6px rgba(0, 0, 0, 0.1), 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-dropdown: 0 12px 32px rgba(7, 74, 77, 0.12);
+  --shadow-lift: 0 8px 18px rgba(7, 74, 77, 0.14);
+  --shadow-lift-soft: 0 8px 18px rgba(7, 74, 77, 0.12);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.05), 0 20px 40px rgba(7, 74, 77, 0.08);
+  --shadow-card-hover: 0 16px 32px rgba(7, 74, 77, 0.1), 0 2px 6px rgba(7, 74, 77, 0.06);
+  --shadow-tile-hover: 0 14px 28px rgba(7, 74, 77, 0.1);
+  --shadow-panel-hover: 0 12px 28px rgba(7, 74, 77, 0.08);
+  --shadow-device: 0 6px 14px rgba(0, 0, 0, 0.12);
+  --shadow-device-dark: 0 6px 14px rgba(0, 0, 0, 0.18);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-flow-x: flow-x 1s linear infinite;
+  --animate-flow-y: flow-y 1s linear infinite;
+
+  @keyframes flow-x {
+    to {
+      background-position: 36px 0;
+    }
+  }
+  @keyframes flow-y {
+    to {
+      background-position: 0 36px;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Responsive tokens: the same steps as the design's :root overrides. */
+@layer base {
+  @media (max-width: 1279px) {
+    :root {
+      --spacing-gutter: 40px;
+      --text-h1: 52px;
+      --text-h1--line-height: 65px;
+    }
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --spacing-section: 64px;
+      --spacing-head-gap: 40px;
+      --text-h2: 40px;
+      --text-h2--line-height: 50px;
+    }
+  }
+  @media (max-width: 767px) {
+    :root {
+      --spacing-gutter: 20px;
+      --spacing-section: 48px;
+      --spacing-head-gap: 32px;
+      --spacing-header: 64px;
+      --spacing-btn: 48px;
+      --text-h1: clamp(36px, 10.4vw, 44px);
+      --text-h1--line-height: 1.22;
+      --text-h2: clamp(28px, 8.6vw, 36px);
+      --text-h2--line-height: 1.25;
+      --text-h3: 20px;
+      --text-h3--line-height: 27.5px;
+      --text-lead: 16px;
+      --text-lead--line-height: 26px;
+      --text-intro: 16px;
+      --text-intro--line-height: 26px;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 12px);
+  }
+  body {
+    margin: 0;
+    background: var(--color-white);
+    color: var(--color-n800);
+    font: 400 16px/24px var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a {
+    color: var(--color-teal);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Decorative surfaces that a utility class cannot express on one line.
+   ========================================================================== */
+
+@utility bg-hero-glow {
+  background:
+    radial-gradient(900px 700px at 8% 18%, var(--color-glow-cream) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(760px 520px at 100% 100%, var(--color-glow-cream) 0%, rgba(255, 255, 255, 0) 70%),
+    var(--color-white);
+}
+
+@utility bg-hero-grid {
+  background-image:
+    linear-gradient(rgba(18, 53, 50, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 53, 50, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 35% 40%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 80% at 35% 40%, #000 25%, transparent 80%);
+}
+
+@utility bg-cream-glow {
+  background:
+    radial-gradient(1000px 420px at 28% 0%, var(--color-glow-cream) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, var(--color-glow-cream) 0%, var(--color-glow-cream-soft) 50%, var(--color-white) 100%);
+}
+
+@utility bg-footer-glow {
+  background-color: var(--color-teal);
+  background-image: linear-gradient(
+    -0.4deg,
+    var(--color-teal) 49.47%,
+    var(--color-teal-glow) 68.47%,
+    var(--color-teal) 90.4%
+  );
+}
+
+/* Animated energy line in the power-flow diagram; colour comes from currentColor. */
+@utility flow-dash-x {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 18px);
+  background-size: 36px 100%;
+  animation: var(--animate-flow-x);
+}
+
+@utility flow-dash-y {
+  background-image: repeating-linear-gradient(180deg, currentColor 0 10px, transparent 10px 18px);
+  background-size: 100% 36px;
+  animation: var(--animate-flow-y);
+}
+
+@utility bg-pylon-stripes {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--color-n600) 0 12px,
+    var(--color-n500) 12px 16px
+  );
+}
+
+@utility bg-panel-cells {
+  background-color: var(--color-teal);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 24px 21px;
 }

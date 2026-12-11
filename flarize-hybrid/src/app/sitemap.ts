@@ -1,0 +1,6 @@
+import type { MetadataRoute } from 'next';
+import { env } from '@/shared/config/env';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: `${env.SITE_URL}/`, changeFrequency: 'weekly', priority: 1 }];
+}
